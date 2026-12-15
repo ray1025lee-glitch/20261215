@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小鎮電玩店</title>
+<!-- 將 three 名稱對應至本機函式庫，不使用 CDN。 -->
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<style>
+/* 全螢幕畫布與提示介面 */
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9ed8ef;font-family:system-ui,sans-serif;touch-action:none}canvas{display:block}
+#hud,#hint,#result{position:fixed;color:white;background:#142b40e8;padding:12px 18px;border-radius:12px;pointer-events:none;text-align:center}
+#hud{top:12px;left:12px}#hint{bottom:24px;left:50%;transform:translateX(-50%)}#result{top:12px;left:50%;transform:translateX(-50%);background:#176344}
+/* 手機方向鍵及圓形互動按鈕 */
+#controls,#open{display:none}#controls{position:fixed;bottom:18px;left:18px;grid-template-columns:repeat(3,54px);gap:6px}button{border:1px solid #fff9;background:#142b40bb;color:white;border-radius:12px;font-size:24px;height:54px;touch-action:none;user-select:none}#open{position:fixed;right:20px;bottom:28px;width:70px;height:70px;border-radius:50%}button:disabled{opacity:.35}
+@media (pointer:coarse),(max-width:800px){#controls{display:grid}#open{display:block}#hint{top:76px;bottom:auto}#hud{font-size:12px}#result{top:76px}}
+/* 黑幕與遊戲覆蓋層 */
+#fade{position:fixed;inset:0;background:black;opacity:0;transition:opacity .4s;pointer-events:none;z-index:9}#fade.black{opacity:1}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#222;z-index:10}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<!-- 小鎮提示與操作介面 -->
+<div id="hud">小鎮電玩店 · WASD / 方向鍵 · E 開門</div>
+<div id="hint" hidden>按 E 開門</div><div id="result" hidden></div>
+<div id="controls"><span></span><button data-key="w">↑</button><span></span><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div>
+<button id="open" aria-label="開門" disabled>E</button>
+<!-- 黑幕及原有 p5.js 遊戲容器 -->
+<div id="fade"></div><iframe id="game" title="角色闖關測驗" hidden></iframe>
+<script type="module" src="town.js"></script>
+</body></html>
